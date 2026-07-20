@@ -1,0 +1,46 @@
+import pandas as pd
+
+data = {
+    "Order_ID": [101,102,103,104,105,106,107,108,109,110,
+                 111,112,113,114,115,116,117,118,119,120],
+
+    "Region": ["North","South","East","West","North",
+               "South","East","West","North","South",
+               "East","West","North","South","East",
+               "West","North","South","East","West"],
+
+    "Category": ["Electronics","Furniture","Electronics","Clothing","Furniture",
+                 "Clothing","Furniture","Electronics","Clothing","Furniture",
+                 "Electronics","Clothing","Furniture","Electronics","Clothing",
+                 "Furniture","Electronics","Clothing","Furniture","Electronics"],
+
+    "Product": ["Laptop","Chair","Phone","T-Shirt","Table",
+                "Jeans","Sofa","Headphones","Jacket","Bed",
+                "Tablet","Shoes","Desk","Monitor","Kurti",
+                "Cupboard","Keyboard","Hoodie","Dining Table","Mouse"],
+
+    "Salesperson": ["Amit","Neha","Ravi","Priya","Amit",
+                    "Neha","Ravi","Priya","Amit","Neha",
+                    "Ravi","Priya","Amit","Neha","Ravi",
+                    "Priya","Amit","Neha","Ravi","Priya"],
+
+    "Quantity": [2,5,3,6,4,7,2,5,3,1,4,6,2,3,5,4,6,2,3,7],
+
+    "Price": [70000,5000,40000,1200,15000,
+              2500,45000,3500,3000,30000,
+              50000,4000,10000,25000,1800,
+              20000,2500,2200,35000,1500]
+}
+
+df = pd.DataFrame(data)
+
+# Create Total Sales column
+df["Total_Sales"] = df["Quantity"] * df["Price"]
+
+print(df)
+
+# Basic Pivot Table
+pd.pivot_table(df,
+               index="Region",
+               values="Price",
+               aggfunc="sum")
